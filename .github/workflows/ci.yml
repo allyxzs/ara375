@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Elm (binário oficial) e conferir o Node
+        run: |
+          curl -fsSL -o /tmp/elm.gz https://github.com/elm/compiler/releases/download/0.19.1/binary-for-linux-64-bit.gz
+          gunzip -f /tmp/elm.gz
+          chmod +x /tmp/elm
+          sudo mv /tmp/elm /usr/local/bin/elm
+          elm --version
+          node --version
+      - name: Testes
+        run: |
+          chmod +x bin/ara375
+          make test
+      - name: Versão e demo
+        run: |
+          ./bin/ara375 --version
+          ./bin/ara375 demo
+      - name: grafico.svg determinístico
+        run: |
+          make grafico
+          git diff --exit-code assets/grafico.svg

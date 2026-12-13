@@ -1,0 +1,58 @@
+#!/bin/sh
+# Lançador do ARA 375 — Emparelhamento estável e mercados de dois
+# lados em Elm. Acha o Elm em $ELM, ~/elm-ara375/elm (binário oficial
+# local, sem instalar nada no sistema) ou no PATH. Compila o núcleo
+# Elm para build/main.js na primeira execução e roda com Node
+# (Platform.worker headless via src/executar.js).
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+if [ -z "${PATH:-}" ]; then
+  PATH="/usr/local/bin:/usr/bin:/bin"
+  export PATH
+fi
+if [ -z "${HOME:-}" ]; then
+  HOME=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6)
+  export HOME
+fi
+ELM_BIN=""
+if [ -n "${ELM:-}" ] && [ -x "$ELM" ]; then
+  ELM_BIN="$ELM"
+elif [ -x "$HOME/elm-ara375/elm" ]; then
+  ELM_BIN="$HOME/elm-ara375/elm"
+  # cache local de pacotes (elm/core + elm/json) para compilar sem rede;
+  # numa máquina comum, o Elm baixa os pacotes de package.elm-lang.org
+  if [ -d "$HOME/elm-ara375/elm-home" ] && [ -z "${ELM_HOME:-}" ]; then
+    ELM_HOME="$HOME/elm-ara375/elm-home"
+    export ELM_HOME
+  fi
+elif command -v elm >/dev/null 2>&1; then
+  ELM_BIN="elm"
+fi
+precisa_compilar=0
+if [ ! -f build/main.js ]; then
+  precisa_compilar=1
+elif [ src/Main.elm -nt build/main.js ] || \
+     [ src/Emparelhamento.elm -nt build/main.js ] || \
+     [ elm.json -nt build/main.js ]; then
+  precisa_compilar=1
+fi
+if [ "$precisa_compilar" -eq 1 ]; then
+  if [ -z "$ELM_BIN" ]; then
+    echo "Erro: Elm não encontrado (procurei \$ELM, ~/elm-ara375/elm e PATH)." >&2
+    echo "Baixe o binário oficial em https://guide.elm-lang.org/install/elm.html" >&2
+    exit 1
+  fi
+  mkdir -p build
+  LOG=$(mktemp "${TMPDIR:-/tmp}/ara375-build.XXXXXX")
+  if ! "$ELM_BIN" make src/Main.elm --optimize --output=build/main.js >"$LOG" 2>&1; then
+    cat "$LOG" >&2
+    rm -f "$LOG"
+    exit 1
+  fi
+  rm -f "$LOG"
+fi
+if ! command -v node >/dev/null 2>&1; then
+  echo "Erro: Node não encontrado no PATH (o núcleo Elm roda com Node)." >&2
+  exit 1
+fi
+exec node src/executar.js "$@"

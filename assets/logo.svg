@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300">
+<rect x="0" y="0" width="820" height="300" fill="#b98a5a"/>
+<g fill="#a87a4e">
+  <circle cx="30" cy="40" r="3"/><circle cx="120" cy="270" r="2"/><circle cx="300" cy="24" r="2"/>
+  <circle cx="520" cy="282" r="3"/><circle cx="790" cy="60" r="2"/><circle cx="760" cy="260" r="3"/>
+  <circle cx="430" cy="36" r="2"/><circle cx="60" cy="150" r="2"/><circle cx="800" cy="160" r="2"/>
+  <circle cx="240" cy="286" r="2"/><circle cx="660" cy="20" r="2"/>
+</g>
+<g fill="#c79a68">
+  <circle cx="90" cy="90" r="2"/><circle cx="380" cy="270" r="2"/><circle cx="700" cy="110" r="2"/>
+  <circle cx="180" cy="30" r="2"/><circle cx="580" cy="60" r="2"/><circle cx="40" cy="240" r="2"/>
+</g>
+<g transform="rotate(-1.2 250 150)">
+  <rect x="70" y="52" width="360" height="196" fill="#fdf6e0" stroke="#d8cdb4"/>
+  <line x1="70" y1="104" x2="430" y2="104" stroke="#d8cdb4"/>
+  <line x1="70" y1="140" x2="430" y2="140" stroke="#d8cdb4"/>
+  <line x1="70" y1="176" x2="430" y2="176" stroke="#d8cdb4"/>
+  <line x1="70" y1="212" x2="430" y2="212" stroke="#d8cdb4"/>
+  <text x="96" y="100" font-family="Georgia, serif" font-size="46" letter-spacing="3" fill="#33302a">ARA 375</text>
+  <text x="98" y="134" font-family="Georgia, serif" font-size="18" fill="#5a5040">emparelhamento estável e mercados</text>
+  <text x="98" y="168" font-family="Georgia, serif" font-size="18" fill="#5a5040">de dois lados em Elm</text>
+  <text x="98" y="206" font-family="Georgia, serif" font-size="20" font-style="italic" fill="#2456a6">Ninguém quer trocar de quarto</text>
+  <circle cx="250" cy="52" r="10" fill="#c0392b" stroke="#922b21" stroke-width="2"/>
+  <circle cx="246" cy="48" r="3" fill="#e6b0aa"/>
+</g>
+<g transform="rotate(1.6 600 110)">
+  <rect x="478" y="40" width="244" height="140" fill="#fef3a0" stroke="#e5d67a"/>
+  <text x="498" y="74" font-family="Courier New, monospace" font-size="16" fill="#33302a">Ana: Suíte &gt; Varanda</text>
+  <text x="498" y="100" font-family="Courier New, monospace" font-size="16" fill="#33302a">Bia: Suíte &gt; Mezanino</text>
+  <text x="498" y="126" font-family="Courier New, monospace" font-size="16" fill="#33302a">Caio: Varanda &gt; Suíte</text>
+  <text x="498" y="152" font-family="Courier New, monospace" font-size="16" fill="#33302a">Duda: Varanda &gt; Mezanino</text>
+  <circle cx="600" cy="40" r="9" fill="#2471a3" stroke="#1a5276" stroke-width="2"/>
+  <circle cx="596" cy="36" r="3" fill="#aed6f1"/>
+</g>
+<g transform="rotate(-2 600 228)">
+  <rect x="496" y="196" width="208" height="64" fill="#fde3e0" stroke="#e8b4ae"/>
+  <text x="600" y="224" text-anchor="middle" font-family="Courier New, monospace" font-size="16" fill="#33302a">pares bloqueantes: 0</text>
+  <text x="600" y="248" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-style="italic" fill="#b03a2e">estável!</text>
+  <circle cx="600" cy="196" r="8" fill="#229954" stroke="#196f3d" stroke-width="2"/>
+  <circle cx="597" cy="193" r="2" fill="#abebc6"/>
+</g>
+</svg>
